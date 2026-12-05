@@ -1,0 +1,27 @@
+{
+    "name": "advanced-particles",
+    "description": "",
+    "dependencies": {
+        "device": "*",
+        "arcade-drawing-utils": "github:riknoll/arcade-drawing-utils#v0.1.2"
+    },
+    "files": [
+        "main.ts",
+        "README.md",
+        "assets.json",
+        "particles.ts",
+        "spawners.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "target": "4.1.33",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj",
+    "languageRestriction": "javascript-only"
+}
