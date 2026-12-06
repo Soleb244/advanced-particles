@@ -117,11 +117,6 @@ abstract class Particle {
 
     render(screen: Image) { }
 
-    accelerate(direction: number, strength: number) {
-        this.vx += strength * Math.cos(direction)
-        this.vy += strength * Math.sin(direction)
-    }
-
     kill() {
         particleList.removeElement(this)
     }

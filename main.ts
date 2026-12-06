@@ -9,7 +9,8 @@ namespace advancedParticles {
     //% group="General"
     //% weight=30
     export function accelerate(particle: Particle, direction: number, strength: number) {
-        particle.accelerate(direction * (Math.PI / 180), strength)
+        particle.vx += strength * Math.cos(direction)
+        particle.vy += strength * Math.sin(direction)
     }
 
     //% blockId=advancedParticles_globalAccelerate
@@ -18,7 +19,7 @@ namespace advancedParticles {
     //% weight=20
     export function globalAccelerate(direction: number, strength: number) {
         for (let particle of particleList) {
-            particle.accelerate(direction, strength)
+            accelerate(particle, direction, strength)
         }
     }
 

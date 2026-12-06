@@ -1,6 +1,6 @@
 let time: number = game.runtime()
 let deltaTime: number = 0
-game.onUpdate(function () {
+game.onUpdate(function() {
     deltaTime = (game.runtime() - time) / 1000
     time = game.runtime()
     let index = 0
@@ -20,6 +20,7 @@ game.onUpdate(function () {
         spawner.update(deltaTime)
     }
 })
+
 drawing.renderAtZIndex(30, function (screen: Image) {
     for (let particle of particleList) {
         if (particle.visible) { particle.render(screen) }

@@ -18,9 +18,32 @@ abstract class Area {
     get bottom() { return this._top + this._height }
     get width() { return this._width }
     get height() { return this._height }
-    set x(x: number) { this._left = x - this._width / 2 }
-    set y(y: number) { this._top = y - this._height / 2 }
+    set x(value: number) { this._left = value - this._width / 2 }
+    set y(value: number) { this._top = value - this._height / 2 }
     // left, top, right, bottom
+    set width(value: number) { this._width = value }
+    set height(value: number) { this._height = value }
 
+    constructor(x: number, y: number, width: number, height: number) {
+        this.x = x
+        this.y = y
+        this.width = width
+        this.height = height
+    }
     abstract action(particle: Particle): void
+}
+
+
+class AccelerateArea extends Area {
+    direction: number
+    strength: number
+
+    constructor(x: number, y: number, width: number, height: number, direction: number, strength: number) {
+        super(x, y, width, height)
+        this.direction = direction
+        this.strength = strength
+    }
+    action(particle: Particle) {
+        advancedParticles.accelerate(particle, this.direction, this.strength)
+    }
 }
