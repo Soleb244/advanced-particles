@@ -1,6 +1,6 @@
 let time: number = game.runtime()
 let deltaTime: number = 0
-game.onUpdate(function() {
+game.onUpdate(function () {
     deltaTime = (game.runtime() - time) / 1000
     time = game.runtime()
     let index = 0
@@ -20,11 +20,9 @@ game.onUpdate(function() {
         spawner.update(deltaTime)
     }
 })
-namespace advancedParticles {
-     export const PARTICLE_Z_LAYER = 30
-     }
-drawing.renderAtZIndex(advancedParticles.PARTICLE_Z_LAYER, function (screen: Image) {
+
+drawing.renderAtZIndex(30, function (screen: Image) {
     for (let particle of particleList) {
-        if (particle.visible) { particle.render(screen, 0, 0) }
+        if (particle.visible) { particle.render(screen, scene.cameraProperty(CameraProperty.Left), scene.cameraProperty(CameraProperty.Top)) }
     }
 })
