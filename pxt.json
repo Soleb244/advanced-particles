@@ -11,7 +11,8 @@
         "README.md",
         "assets.json",
         "particles.ts",
-        "spawners.ts"
+        "spawners.ts",
+        "areas.ts"
     ],
     "testFiles": [
         "test.ts"
