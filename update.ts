@@ -20,8 +20,10 @@ game.onUpdate(function() {
         spawner.update(deltaTime)
     }
 })
-
-drawing.renderAtZIndex(30, function (screen: Image) {
+namespace advancedParticles {
+     export const PARTICLE_Z_LAYER = 30
+     }
+drawing.renderAtZIndex(advancedParticles.PARTICLE_Z_LAYER, function (screen: Image) {
     for (let particle of particleList) {
         if (particle.visible) { particle.render(screen, 0, 0) }
     }
