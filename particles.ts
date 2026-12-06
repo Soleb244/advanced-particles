@@ -10,6 +10,8 @@ abstract class Particle {
     _acceleration: number = 1
     _lifetime: number
     _dynamic: boolean = true
+    _visible: boolean = true
+    _ignoreAreas: boolean = false
 
     constructor(lifetime: number) {
         this.x = scene.cameraProperty(CameraProperty.X)
@@ -54,6 +56,14 @@ abstract class Particle {
     //% weight=45
     get dynamic() { return this._dynamic }
     //% blockSetVariable="myParticle"
+    //% blockCombine block="visible" callInDebugger
+    //% group="General"
+    //% weight=45
+    get visible() { return this._visible }
+
+    get ignoreAreas() { return this._ignoreAreas }
+
+    //% blockSetVariable="myParticle"
     //% blockCombine block="x"
     //% group="General"
     //% weight=70
@@ -88,6 +98,11 @@ abstract class Particle {
     //% group="General"
     //% weight=46
     set dynamic(value: boolean) { this._dynamic = value }
+    //% blockSetVariable="myParticle"
+    //% blockCombine block="visible"
+    //% group="General"
+    //% weight=46
+    set visible(value: boolean) { this._visible = value }
 
     update(deltaTime: number) {
         if (this.dynamic) {

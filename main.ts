@@ -285,24 +285,4 @@ namespace advancedParticles {
     //areas
 
 
-    let time: number = game.runtime()
-    let deltaTime: number = 0
-    drawing.renderAtZIndex(30, function (screen: Image) {
-        deltaTime = (game.runtime() - time) / 1000
-        time = game.runtime()
-        let index = 0
-        while (index < particleList.length) {
-            let p = particleList[index]
-            p.update(deltaTime)
-            if (p.lifetime <= 0) {
-                particleList.removeElement(p)
-                continue
-            }
-            p.render(screen)
-            index++
-        }
-        for (let spawner of spawnerList) {
-            spawner.update(deltaTime)
-        }
-    })
 }
