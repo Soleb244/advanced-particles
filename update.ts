@@ -23,6 +23,6 @@ game.onUpdate(function() {
 
 drawing.renderAtZIndex(30, function (screen: Image) {
     for (let particle of particleList) {
-        if (particle.visible) { particle.render(screen) }
+        if (particle.visible) { particle.render(screen, 0, 0) }
     }
 })

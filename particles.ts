@@ -115,7 +115,7 @@ abstract class Particle {
         this.lifetime -= deltaTime
     }
 
-    render(screen: Image) { }
+    render(screen: Image, cameraX:number, cameraY:number) { }
 
     kill() {
         particleList.removeElement(this)
@@ -132,8 +132,8 @@ class ColoredParticle extends Particle {
         this.color = color
     }
 
-    render(screen: Image) {
-        screen.setPixel(this.x, this.y, this.color)
+    render(screen: Image, cameraX: number, cameraY: number) {
+        screen.setPixel(this.x - cameraX, this.y - cameraY, this.color)
     }
 }
 
@@ -147,10 +147,10 @@ class TextureParticle extends Particle {
         this.texture = texture
     }
 
-    render(screen: Image) {
+    render(screen: Image, cameraX: number, cameraY: number) {
         let x = this.x - image.getDimension(this.texture, image.Dimension.Width) / 2
         let y = this.y - image.getDimension(this.texture, image.Dimension.Height) / 2
-        screen.drawTransparentImage(this.texture, x, y)
+        screen.drawTransparentImage(this.texture, x - cameraX, y - cameraY)
     }
 }
 
@@ -181,10 +181,10 @@ class AnimatedParticle extends Particle {
         this.currentFrame = this.animation[this.currentFrameIndex]
     }
 
-    render(screen: Image) {
+    render(screen: Image, cameraX: number, cameraY: number) {
         let x = this.x - image.getDimension(this.currentFrame, image.Dimension.Width) / 2
         let y = this.y - image.getDimension(this.currentFrame, image.Dimension.Height) / 2
-        screen.drawTransparentImage(this.currentFrame, x, y)
+        screen.drawTransparentImage(this.currentFrame, x - cameraX, y - cameraY)
     }
 }
 
@@ -209,11 +209,11 @@ class FireParticle extends Particle {
             this.x += randint(-1, 1)
     }
 
-    render(screen: Image) {
+    render(screen: Image, cameraX: number, cameraY: number) {
         let progress = 1 - this.lifetime / this.originalLifetime
         let color = Math.floor(progress * this.gradient.length)
         color = Math.min(color, this.gradient.length - 1)
-        screen.setPixel(this.x, this.y, this.gradient[Math.round(color)])
+        screen.setPixel(this.x - cameraX, this.y - cameraY, this.gradient[Math.round(color)])
         if (this.spark) {
             if (color >= this.gradient.length - 1) {
                 this.spark = false
@@ -221,10 +221,10 @@ class FireParticle extends Particle {
             }
             if (color == 0) { return }
             let outerColor = this.gradient[Math.round(color + randint(0, 1))]
-            if (Math.percentChance(70)) { screen.setPixel(this.x + 1, this.y, outerColor) }
-            if (Math.percentChance(70)) { screen.setPixel(this.x - 1, this.y, outerColor) }
-            if (Math.percentChance(70)) { screen.setPixel(this.x, this.y + 1, outerColor) }
-            if (Math.percentChance(70)) { screen.setPixel(this.x, this.y - 1, outerColor) }
+            if (Math.percentChance(70)) { screen.setPixel(this.x + 1 - cameraX, this.y - cameraY, outerColor) }
+            if (Math.percentChance(70)) { screen.setPixel(this.x - 1 - cameraX, this.y - cameraY, outerColor) }
+            if (Math.percentChance(70)) { screen.setPixel(this.x - cameraX, this.y + 1 - cameraY, outerColor) }
+            if (Math.percentChance(70)) { screen.setPixel(this.x - cameraX, this.y - 1 - cameraY, outerColor) }
         }
     }
 }
