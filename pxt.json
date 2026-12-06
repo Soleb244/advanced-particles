@@ -12,7 +12,8 @@
         "assets.json",
         "particles.ts",
         "spawners.ts",
-        "areas.ts"
+        "areas.ts",
+        "update.ts"
     ],
     "testFiles": [
         "test.ts"
