@@ -3,8 +3,7 @@
     "version": "0.0.1",
     "description": "",
     "dependencies": {
-        "device": "*",
-        "arcade-drawing-utils": "github:riknoll/arcade-drawing-utils#v0.1.2"
+        "device": "*"
     },
     "files": [
         "main.ts",

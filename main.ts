@@ -310,7 +310,7 @@ namespace advancedParticles {
         }
     })
 
-    drawing.renderAtZIndex(30, function (screen: Image) {
+    scene.createRenderable(30, function (screen: Image) {
         for (let particle of particleList) {
             if (particle.visible) { particle.render(screen, scene.cameraProperty(CameraProperty.Left), scene.cameraProperty(CameraProperty.Top)) }
         }
