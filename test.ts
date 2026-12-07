@@ -1,1 +1,1 @@
-scene.setBackgroundColor(1)
+new ColoredParticle(1, 100)

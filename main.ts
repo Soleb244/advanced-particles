@@ -286,7 +286,6 @@ namespace advancedParticles {
     //areas
 
 
-
     let time: number = game.runtime()
     let deltaTime: number = 0
     game.onUpdate(function () {
@@ -300,8 +299,10 @@ namespace advancedParticles {
                 particleList.removeElement(particle)
                 continue
             }
-            for (let area of areaList) {
-                if (isWithin(particle, area) && !particle.ignoreAreas) { area.action(particle) }
+            if (!particle.ignoreAreas) {
+                for (let area of areaList) {
+                    if (isWithin(particle, area)) { area.action(particle) }
+                }
             }
             index++
         }

@@ -44,6 +44,6 @@ class AccelerateArea extends Area {
         this.strength = strength
     }
     action(particle: Particle) {
-        advancedParticles.accelerate(particle, this.direction, this.strength)
+        //advancedParticles.accelerate(particle, this.direction, this.strength)
     }
 }
